@@ -1,0 +1,7 @@
+# Source: diagnosis report, section 18 (Nov 11-12, 2026). Same file before and after copy-based replacement. Public software files (no personal names).
+file;written_on;before_mb_s_min;before_mb_s_max;after_mb_s
+torch_cpu.dll;2026-03-16;36;45;2764
+cudnn_engines_precompiled64_9.dll;2026-03-16;22;27;2730
+nvrtc64_130_0.dll;2026-03-16;23;35;2683
+nvJitLink_130_0.dll;2026-03-16;39;49;2718
+ffmpeg-win-x86_64-v7.1.exe;2026-04-16;145;167;1196

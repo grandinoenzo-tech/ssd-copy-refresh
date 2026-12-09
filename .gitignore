@@ -1,0 +1,19 @@
+# control files the watchdog creates in the repository folder when it runs
+watch_*.txt
+watch.pid
+burst_*.txt
+state.txt
+issues.txt
+pending_leftovers.txt
+large_files.txt
+STOP_LOCK.txt
+STOP_REQUEST.txt
+ATTENTION.txt
+refresh_history.tsv
+ssd_health.csv
+*.~refresh.tmp
+*.~refresh.bak
+
+# Python
+__pycache__/
+*.pyc

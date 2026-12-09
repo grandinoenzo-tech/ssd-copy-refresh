@@ -1,0 +1,8 @@
+# Source: diagnosis report, sections 18-20. Manual refresh before the watchdog. Phase 1 = in-place rewrite (abandoned).
+phase;method;scope;files;gb;start;end;pauses;aborts;resets
+1;in-place rewrite;data folders;12334;24;2026-11-11;2026-11-11;several;several;see events
+2;copy + ReplaceFile;data folders;12592;26;2026-11-11;2026-11-12;0;0;0
+3;copy + ReplaceFile;AppData and configuration folder;11950;22.4;2026-11-12;2026-11-12;0;0;0
+3b;copy + ReplaceFile;rest of the profile >=64 KB;7161;4.1;2026-11-12;2026-11-12;6;0;0
+3c;copy + ReplaceFile;profile 4 to 64 KB;114549;1.9;2026-11-12;2026-11-12;0;0;0
+4;copy + ReplaceFile (administrator);Program Files x2 and ProgramData;8900;20;2026-11-12;2026-11-12;0;0;0

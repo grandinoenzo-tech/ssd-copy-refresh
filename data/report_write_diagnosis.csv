@@ -1,0 +1,8 @@
+# Source: diagnosis report, sections 5, 10, 12 and 15 (Nov 3-4, 2026). Write tests done BEFORE the no-write-tests rule.
+when;free_space_pct;test;result
+2026-11-03 morning;17;6 GB sequential write-through;mean 16 MB/s / worst 64 MB block 24540 ms / 96 blocks > 1 s
+2026-11-03 afternoon;32;6 GB sequential write-through;mean 237 MB/s / worst block 2295 ms / 5 blocks > 1 s
+2026-11-03 afternoon;51;10 GB normal write;mean 409 MB/s / SLC cache ~6.5 GB / post-cache 200-370 MB/s
+2026-11-03 afternoon;51;6 GB write-through 1 min after 10 GB;33 MB/s / blocks of 1.9 to 3.9 s
+2026-11-04 morning;51;10 GB normal write (other M.2 slot);mean 106 MB/s / worst block 7.8 s
+2026-11-04 morning;51;1 GB write-through;block stuck 1074982 ms (17.9 min) then I/O device error / 32 stornvme 129 resets in a row

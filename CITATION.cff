@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ssd-copy-refresh: user-space copy-based refresh of retention-degraded data on a DRAM-less NVMe SSD"
+type: software
+authors:
+  - name: "The ssd-copy-refresh authors"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: MIT
+keywords:
+  - SSD
+  - NAND flash
+  - data retention
+  - read-retry
+  - data refresh
+  - storage reliability
+  - Windows
+  - PowerShell
+abstract: >-
+  Diagnosis and user-space workaround for a DRAM-less consumer NVMe SSD that reads old data
+  slowly (retention loss without firmware refresh). A tool that safely swaps files for verified
+  copies (SHA-256, ReplaceFile) and a routine that refreshes data while the computer is idle,
+  driven by measurement. Includes field data from about four weeks of use.

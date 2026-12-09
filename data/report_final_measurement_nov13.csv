@@ -1,0 +1,6 @@
+# Source: diagnosis report, section 20 (Nov 13, 2026), quiet disk (0.1 MB/s of writes), 34 randomly drawn files.
+area;files;hours_since_swap;read_mb_s_min;read_mb_s_max;p99_4k_ms_min;p99_4k_ms_max
+data folders;10;36;2247;2829;0.12;0.17
+AppData and rest of the profile;10;24;2498;2820;0.14;0.24
+Program Files and ProgramData;14;15;2338;3241;0.12;0.18
+before (Mar-May data, not refreshed);;;22;300;3.2;3.2

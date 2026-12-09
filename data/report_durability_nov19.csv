@@ -1,0 +1,6 @@
+# Source: diagnosis report, section 21 (Nov 19, 2026), quiet disk.
+group;days_since_written;read_mb_s_min;read_mb_s_max;p99_4k_ms;note
+refreshed on Nov 11-12;7-8;1976;2855;0.13-0.22;3 of 9 between 164 and 812 MB/s with normal p99
+not refreshed, written Sep-Oct 2026;40-70;7;29;3.2-3.6;read-retry signature
+same file (.dll library of Sep 22): original vs refreshed copy;;15;3262;;original 15 MB/s, copy 2309-3262 MB/s
+Windows system folder from March (not refreshed);~250;750;1680;;read often, hypothesis: relocated by the controller

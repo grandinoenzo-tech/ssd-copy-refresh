@@ -1,0 +1,8 @@
+# Source: diagnosis report, section 17 (Nov 9-10, 2026). Uncached reads of 181 large files (56.7 GB), grouped by the month the data was written.
+month_written;mean_mb_s_min;mean_mb_s_max;slowest_file_mb_s;worst_8MB_block_ms
+2026-03;290;290;26;1038
+2026-04;313;313;45;504
+2026-05;69;69;36;786
+2026-06 to 2026-09;1200;1640;55;789
+2026-10 to 2026-11;1800;2700;53;852
+just written;3400;4200;;3
