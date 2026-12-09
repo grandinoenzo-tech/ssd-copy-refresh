@@ -26,7 +26,7 @@ param(
   [double]$BudgetGB = 20,
   [double]$WindowHours = 5,
   [double]$BurstGB = 1.5,
-  [int]$BurstFiles = 12000,
+  [int]$BurstFiles = 4000,
   [double]$MaxFileGB = 4,
   [double]$FreeMarginGB = 30,
   [int]$RestSec = 780,
@@ -203,8 +203,9 @@ function FechaBak($p, $b, $wtTicks) {
     }
     if ($conferirFluxos) {
       # ReplaceFile copied the alternate data streams to the new file through the cache; before deleting the .bak (the only
-      # guaranteed copy of them), checks that they are identical and forces them to be written to disk
-      foreach ($nome in @(Get-Item -LiteralPath $b -Stream * -ErrorAction Stop | Where-Object { $_.Stream -ne ':$DATA' } | ForEach-Object Stream)) {
+      # guaranteed copy of them), checks that they are identical and forces them to be written to disk. -Force: the
+      # .bak of a hidden file is hidden too, and without -Force Get-Item does not find it (the .bak used to wait forever)
+      foreach ($nome in @(Get-Item -LiteralPath $b -Stream * -Force -ErrorAction Stop | Where-Object { $_.Stream -ne ':$DATA' } | ForEach-Object Stream)) {
         if ((HashFluxo ($b + ':' + $nome)) -ne (HashFluxo ($p + ':' + $nome) -Grava)) { Pendencia "stream $nome of $p differs from the one in $b (power loss right after the replacement?); the .bak was kept"; return 'problema' }
       }
     }
@@ -441,9 +442,15 @@ function MontaLote($fila, [ref]$i) {
   }
   return , $lote.ToArray()
 }
-# rest proportional to what the burst wrote: 13 min for a full burst (1.5 GB), at least 1 min.
+# rest proportional to what the burst wrote: 13 min for a full burst (1.5 GB), at least 1 min, none up to 0.1 GB.
 # Keeps the same average write pace that the SSD can handle, without waiting 13 min after small bursts.
-function DescansoPara([double]$gravGB) { return [int][Math]::Max(60, [Math]::Min($RestSec, $RestSec * $gravGB / $BurstGB)) }
+# A burst with many files (2,000 or more replaced) or that took long (5 min or more) gets the full rest even if it
+# wrote little: thousands of small files wear the controller out more than the volume suggests. 0 = no rest.
+function DescansoPara([double]$gravGB, [int]$arquivos, [double]$minutos) {
+  if ($arquivos -ge 2000 -or $minutos -ge 5) { return [int]$RestSec }
+  if ($gravGB -le 0.1) { return 0 }
+  return [int][Math]::Max(60, [Math]::Min($RestSec, $RestSec * $gravGB / $BurstGB))
+}
 function EspacoLivreGB { try { return (New-Object IO.DriveInfo('C')).AvailableFreeSpace / 1GB } catch { return 0 } }
 
 if ($Mode -eq 'Watch') {
@@ -484,9 +491,10 @@ if ($Mode -ne 'Watch') {
       if (-not $Simulate -and (Resets $iniRaj) -gt 0) { Parada "SSD reset during burst $n"; $resultado = 'stopped: SSD reset'; break }
       if ($r.erro) { Parada $r.motivo; $resultado = $r.motivo; break }
       if ($r.parado) { $resultado = "stopped by the copy script protection: " + $r.motivo; break }
-      # only rests if the burst wrote something; if the rest does not fit in the window, ends (no back-to-back bursts)
-      if (-not $Simulate -and $r.gravGB -gt 0.1 -and $i -lt $fila.Count -and ($gravGB * 1GB) -lt $orc) {
-        $desc = DescansoPara $r.gravGB
+      # only rests if the burst wrote something or wore the SSD out; if the rest does not fit in the window, ends
+      # (no back-to-back bursts)
+      $desc = $(if ($Simulate) { 0 } else { DescansoPara $r.gravGB $r.ok ((Get-Date) - $iniRaj).TotalMinutes })
+      if ($desc -gt 0 -and $i -lt $fila.Count -and ($gravGB * 1GB) -lt $orc) {
         if ((Get-Date).AddSeconds($desc) -ge $prazo) { $resultado = "window of $WindowHours h ended"; break }
         Start-Sleep -Seconds $desc
         LimpaInterrompido   # finishes the replacements of the previous burst (deletes the .bak files) before the next one
@@ -657,7 +665,7 @@ while ($true) {
     }
     else {
       if ($r.ok -gt 0) { $sv.paradosSeguidos = 0 }
-      if (-not $Simulate -and $r.gravGB -gt 0.1) { $sv.pausaAte = (Get-Date).AddSeconds((DescansoPara $r.gravGB)) }
+      if (-not $Simulate) { $desc = DescansoPara $r.gravGB $r.ok ((Get-Date) - $iniRaj).TotalMinutes; if ($desc -gt 0) { $sv.pausaAte = (Get-Date).AddSeconds($desc) } }
     }
     SalvaEstado
   } catch {

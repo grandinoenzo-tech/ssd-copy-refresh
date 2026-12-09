@@ -6,7 +6,8 @@ Some SSDs read data that was written a few weeks ago much more slowly, because t
 
 - **When it works:** only when there has been no keyboard or mouse input for 20 minutes, no game, video or full-screen app is running, and the disk is quiet.
 - **When it refreshes:** once a day it measures a sample of old files, and it refreshes only if it finds slow ones.
-- **Pace:** chunks of up to 1.5 GB with 13 minutes of rest between them and no daily cap, which comes to about 7 GB per hour. Adjust `-BurstGB` and `-RestSec` to what your drive can take.
+- **Pace:** chunks of up to 1.5 GB or 4,000 files and no daily cap, which comes to about 7 GB per hour. After each chunk it rests for up to 13 minutes: the full rest follows chunks that are large, have many files or took long, and a shorter one follows small, quick chunks. Adjust `-BurstGB`, `-BurstFiles` and `-RestSec` to what your drive can take.
+
 - **If you start using the PC again:** it stops within seconds and continues later.
 - **Safety:** it verifies every file before and after the swap. If anything goes wrong (a verification error, an SSD reset, a failed swap), it **stops** and waits for you.
 
@@ -72,7 +73,4 @@ Review the cases listed. Nothing was deleted.
 - Files larger than 4 GB are not refreshed automatically. They are listed in `large_files.txt`.
 - Hard-linked files (for example, Python libraries that `uv` shares between environments), protected files (`WindowsApps`) and files in use are skipped.
 - The daily sample also measures the files the watchdog cannot swap. If there are many of them, the share of slow files stays high even after it has refreshed everything it can.
-- Known limitations of this version:
-  - the backup (`.~refresh.bak`) of a hidden file is not deleted in the next cycle;
-  - the rest after bursts of thousands of tiny files is shorter than it should be.
 - This **works around** the defect; it does not fix it. Replacing the SSD is still the definitive solution.

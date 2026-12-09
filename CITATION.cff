@@ -4,8 +4,8 @@ title: "ssd-copy-refresh: user-space copy-based refresh of retention-degraded da
 type: software
 authors:
   - name: "The ssd-copy-refresh authors"
-version: "1.0.0"
-date-released: "2026-12-04"
+version: "1.1.0"
+date-released: "2026-12-09"
 license: MIT
 keywords:
   - SSD

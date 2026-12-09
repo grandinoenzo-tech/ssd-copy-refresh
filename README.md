@@ -25,7 +25,7 @@ The cause: **data written more than 5–10 weeks earlier read at 7–40 MB/s**, 
 3. **Watchdog** (`scripts/ssd_refresh.ps1 -Mode Watch`, installed by `scripts/install_watch.ps1`):
    - works only while the PC is idle;
    - measures a sample of old files once a day and refreshes only if 5% or more of them read below 300 MB/s;
-   - writes in bursts of 1.5 GB followed by 13 minutes of rest;
+   - writes in bursts of up to 1.5 GB or 4,000 files, with up to 13 minutes of rest between them;
    - stops by itself if the controller resets.
 
 ## Results (Nov 3 – Dec 4, 2026, version 1.0)
@@ -80,6 +80,7 @@ To follow its progress, open `watch_status.txt` in the repository folder. The [g
 
 ## Versions
 
+- **1.1** (Dec 9, 2026): a full rest after bursts with many files or that took long, bursts of at most 4,000 files, and cleanup of the backups of hidden files.
 - **1.0** (Dec 4, 2026): the version used in the case study.
 
 Details in [CHANGELOG.md](CHANGELOG.md).
